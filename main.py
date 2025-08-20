@@ -37,6 +37,10 @@ def main():
             if not i.collision_check(player):
                 print("Game Over!")
                 exit()
+            for j in shots:
+                if not i.collision_check(j):
+                    i.split()
+                    j.kill()
         screen.fill("black")
         for i in drawable:
             i.draw(screen)
